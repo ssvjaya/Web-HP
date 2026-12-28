@@ -101,10 +101,10 @@
         <ul class="nav-links">
           <li><a href="/" class="active" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="/lessons">Lessons</a></li>
-          <li><a href="/exam-preparation">Exam Preparation</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/lessons.html">Lessons</a></li>
+          <li><a href="/exam-preparation.html">Exam Preparation</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/contact.html">Contact</a></li>
           <li><a href="/contact#enquire" class="nav-cta">Enquire Now</a></li>
         </ul>
       </nav>
