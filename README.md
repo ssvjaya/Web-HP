@@ -100,7 +100,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="/" class="active" aria-current="page">Home</a></li>
-          <li><a href="/about">About</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="/lessons">Lessons</a></li>
           <li><a href="/exam-preparation">Exam Preparation</a></li>
           <li><a href="/blog">Blog</a></li>
