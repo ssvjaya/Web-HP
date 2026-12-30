@@ -149,10 +149,12 @@ function articleHtml(post) {
   <meta property="og:description" content="${esc(safeDesc)}" />
   <meta property="og:url" content="${esc(url)}" />
   <meta property="og:image" content="${esc(image)}" />
+  <meta property="og:image:alt" content="${esc(title)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)} | Harmony Piano" />
   <meta name="twitter:description" content="${esc(safeDesc)}" />
   <meta name="twitter:image" content="${esc(image)}" />
+  <meta name="twitter:image:alt" content="${esc(title)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -215,7 +217,8 @@ function articleHtml(post) {
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="brand-name">Harmony Piano</span><span class="brand-tag">Classical Piano Education</span><p class="footer-about">Personalised Western classical piano education in Sri Lanka and online worldwide.</p><p class="footer-teacher"><strong>Led by Pubudu Prasangi Jayalath</strong><br>Piano Teacher &amp; Music Educator</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/lessons">Lessons</a></li><li><a href="/exam-preparation">Exam Preparation</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Lessons</h4><ul><li><a href="/online-piano-lessons">Online Piano Lessons</a></li><li><a href="/piano-lessons-for-children">Piano Lessons for Children</a></li><li><a href="/abrsm-piano-preparation">ABRSM Preparation</a></li><li><a href="/trinity-piano-preparation">Trinity Preparation</a></li><li><a href="/music-theory">Music Theory</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><a href="mailto:harmonypianomusic@gmail.com">harmonypianomusic@gmail.com</a></div><div class="footer-contact-item"><a href="tel:+94724196832">+94 72 419 6832</a></div><div class="footer-contact-item"><a href="https://wa.me/94724196832" target="_blank" rel="noopener noreferrer">WhatsApp: +94 72 419 6832</a></div></div></div><div class="footer-bottom"><p>&copy; <span data-year>2026</span> Harmony Piano. All rights reserved.</p><div class="footer-legal"><a href="/privacy">Privacy Policy</a></div></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="brand-name">Harmony Piano</span><span class="brand-tag">Classical Piano Education</span><p class="footer-about">Personalised Western classical piano education in Sri Lanka and online worldwide.</p><p class="footer-teacher"><strong>Led by Pubudu Prasangi Jayalath</strong><br>Piano Teacher &amp; Music Educator</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/lessons">Lessons</a></li><li><a href="/exam-preparation">Exam Preparation</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li><li><a href="/faq">FAQ</a></li></ul></div><div class="footer-col"><h4>Lessons</h4><ul><li><a href="/piano-lessons-for-children">Piano Lessons for Children</a></li><li><a href="/beginner-piano-lessons">Beginner Piano Lessons</a></li><li><a href="/online-piano-lessons">Online Piano Lessons</a></li><li><a href="/piano-classes-kegalle">Piano Classes in Kegalle</a></li><li><a href="/sri-lankan-ol-al-western-music">O/L &amp; A/L Western Music</a></li><li><a href="/abrsm-piano-preparation">ABRSM Preparation</a></li><li><a href="/trinity-piano-preparation">Trinity Preparation</a></li><li><a href="/iwms-piano-preparation">IWMS Preparation</a></li><li><a href="/australian-guild-piano-preparation">Australian Guild Preparation</a></li><li><a href="/music-theory">Music Theory</a></li><li><a href="/lesson-rates">Exam Lesson Rates</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><a href="mailto:jayaprasa3@gmail.com">jayaprasa3@gmail.com</a></div><div class="footer-contact-item"><a href="tel:+94724196832">+94 72 419 6832</a></div>
+          <div class="footer-contact-item"><a href="tel:+94768493449">+94 76 849 3449</a></div><div class="footer-contact-item"><a href="https://wa.me/94724196832" target="_blank" rel="noopener noreferrer">WhatsApp: +94 72 419 6832</a></div></div></div><div class="footer-bottom"><p>&copy; <span data-year>2026</span> Harmony Piano. All rights reserved.</p><div class="footer-legal"><a href="/privacy">Privacy Policy</a> <a href="/terms">Terms &amp; Conditions</a> <a href="/cookies">Cookie Policy</a></div></div></div></footer>
   <script src="../script.js"></script>
 </body>
 </html>`;
@@ -269,14 +272,18 @@ function blogIndexHtml(posts) {
   <meta property="og:site_name" content="Harmony Piano" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Piano Learning &amp; Music Theory Blog | Harmony Piano" />
-  <meta property="og:description" content="Insights, practice tips and music exam guidance from Harmony Piano." />
+  <meta property="og:title" content="Piano Tips, Theory &amp; Exam Guides | Harmony Piano" />
+  <meta property="og:description" content="Explore practical piano learning tips, music theory explanations and exam preparation guides from Harmony Piano Music Academy." />
   <meta property="og:url" content="https://harmonypiano.cc/blog" />
-  <meta property="og:image" content="https://harmonypiano.cc/assets/hero_piano.png" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1600&h=900&q=80" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Piano and Western music education at Harmony Piano" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Piano Learning &amp; Music Theory Blog | Harmony Piano" />
-  <meta name="twitter:description" content="Insights, practice tips and music exam guidance from Harmony Piano." />
-  <meta name="twitter:image" content="https://harmonypiano.cc/assets/hero_piano.png" />
+  <meta name="twitter:title" content="Piano Tips, Theory &amp; Exam Guides | Harmony Piano" />
+  <meta name="twitter:description" content="Explore practical piano learning tips, music theory explanations and exam preparation guides from Harmony Piano Music Academy." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1600&h=900&q=80" />
+  <meta name="twitter:image:alt" content="Piano and Western music education at Harmony Piano" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -326,7 +333,8 @@ function blogIndexHtml(posts) {
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="brand-name">Harmony Piano</span><span class="brand-tag">Classical Piano Education</span><p class="footer-about">Personalised Western classical piano education in Sri Lanka and online worldwide.</p><p class="footer-teacher"><strong>Led by Pubudu Prasangi Jayalath</strong><br>Piano Teacher &amp; Music Educator</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="lessons.html">Lessons</a></li><li><a href="exam-preparation.html">Exam Preparation</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Lessons</h4><ul><li><a href="online-piano-lessons.html">Online Piano Lessons</a></li><li><a href="piano-lessons-for-children.html">Piano Lessons for Children</a></li><li><a href="abrsm-piano-preparation.html">ABRSM Preparation</a></li><li><a href="trinity-piano-preparation.html">Trinity Preparation</a></li><li><a href="music-theory.html">Music Theory</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><a href="mailto:harmonypianomusic@gmail.com">harmonypianomusic@gmail.com</a></div><div class="footer-contact-item"><a href="tel:+94724196832">+94 72 419 6832</a></div><div class="footer-contact-item"><a href="https://wa.me/94724196832" target="_blank" rel="noopener noreferrer">WhatsApp: +94 72 419 6832</a></div></div></div><div class="footer-bottom"><p>&copy; <span data-year>2026</span> Harmony Piano. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy Policy</a></div></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="brand-name">Harmony Piano</span><span class="brand-tag">Classical Piano Education</span><p class="footer-about">Personalised Western classical piano education in Sri Lanka and online worldwide.</p><p class="footer-teacher"><strong>Led by Pubudu Prasangi Jayalath</strong><br>Piano Teacher &amp; Music Educator</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/lessons">Lessons</a></li><li><a href="/exam-preparation">Exam Preparation</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li><li><a href="/faq">FAQ</a></li></ul></div><div class="footer-col"><h4>Lessons</h4><ul><li><a href="/piano-lessons-for-children">Piano Lessons for Children</a></li><li><a href="/beginner-piano-lessons">Beginner Piano Lessons</a></li><li><a href="/online-piano-lessons">Online Piano Lessons</a></li><li><a href="/piano-classes-kegalle">Piano Classes in Kegalle</a></li><li><a href="/sri-lankan-ol-al-western-music">O/L &amp; A/L Western Music</a></li><li><a href="/abrsm-piano-preparation">ABRSM Preparation</a></li><li><a href="/trinity-piano-preparation">Trinity Preparation</a></li><li><a href="/iwms-piano-preparation">IWMS Preparation</a></li><li><a href="/australian-guild-piano-preparation">Australian Guild Preparation</a></li><li><a href="/music-theory">Music Theory</a></li><li><a href="/lesson-rates">Exam Lesson Rates</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><a href="mailto:jayaprasa3@gmail.com">jayaprasa3@gmail.com</a></div><div class="footer-contact-item"><a href="tel:+94724196832">+94 72 419 6832</a></div>
+          <div class="footer-contact-item"><a href="tel:+94768493449">+94 76 849 3449</a></div><div class="footer-contact-item"><a href="https://wa.me/94724196832" target="_blank" rel="noopener noreferrer">WhatsApp: +94 72 419 6832</a></div></div></div><div class="footer-bottom"><p>&copy; <span data-year>2026</span> Harmony Piano. All rights reserved.</p><div class="footer-legal"><a href="/privacy">Privacy Policy</a> <a href="/terms">Terms &amp; Conditions</a> <a href="/cookies">Cookie Policy</a></div></div></div></footer>
   <script src="script.js"></script>
 </body>
 </html>`;
@@ -421,7 +429,12 @@ async function main() {
 
   blogHtml = blogHtml.replace('<h1>Journal administration.</h1>', '<h2>Journal administration.</h2>');
   await fs.writeFile(path.join(ROOT,'blog.html'), blogHtml, 'utf8');
-  await fs.writeFile(path.join(ROOT,'blog','index.html'), blogHtml, 'utf8');
+  // /blog is served from /blog/index.html (directory index), so asset paths must be root-relative.
+  const blogIndexHtmlOut = blogHtml
+    .replace(/href="styles\.css"/g, 'href="/styles.css"')
+    .replace(/href="assets\/favicon\//g, 'href="/assets/favicon/')
+    .replace(/src="script\.js"/g, 'src="/script.js"');
+  await fs.writeFile(path.join(ROOT,'blog','index.html'), blogIndexHtmlOut, 'utf8');
   console.log('updated blog.html and blog/index.html with static cards');
 
   // Generate sitemap
@@ -430,8 +443,12 @@ async function main() {
     '/about',
     '/lessons',
     '/piano-lessons-for-children',
+    '/beginner-piano-lessons',
     '/online-piano-lessons',
+    '/piano-classes-kegalle',
+    '/sri-lankan-ol-al-western-music',
     '/exam-preparation',
+    '/lesson-rates',
     '/abrsm-piano-preparation',
     '/trinity-piano-preparation',
     '/iwms-piano-preparation',
@@ -447,7 +464,7 @@ async function main() {
   const today = new Date().toISOString().slice(0,10);
   const urls = [];
   for (const route of staticRoutes) {
-    urls.push(`  <url>\n    <loc>${SITE}${route === '/' ? '/' : route}</loc>\n  </url>`);
+    urls.push(`  <url>\n    <loc>${SITE}${route === '/' ? '/' : route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
   }
   for (const post of posts) {
     const last = (post.updatedAt || post.createdAt || '').slice(0,10);

@@ -175,6 +175,7 @@
   }
   // ---------- Public rendering ----------
   function getPageItems(blogs, page) {
+    if (totalPages <= 1) return blogs;
     const start = (page - 1) * POSTS_PER_PAGE;
     return blogs.slice(start, start + POSTS_PER_PAGE);
   }
@@ -191,8 +192,8 @@
     const safeImg = sanitizeUrl(blog.image);
     const excerpt = stripHtml(blog.content || '').substring(0, 145);
     const category = blog.category || 'Journal';
-    const slug = escapeHtml(blog.slug || '');
-    const href = `blog/${slug}`;
+    const slug = normalizeSlug(blog.slug || '');
+    const href = `/blog/${encodeURIComponent(slug)}`;
     return `
       <article class="blog-card">
         <a class="blog-card-media ${safeImg ? '' : 'placeholder'}" href="${href}" aria-label="Read ${escapeHtml(blog.title || 'article')}">
@@ -226,38 +227,83 @@
     }
   }
 
+  function staticSlugs() {
+    return new Set([...blogListEl.querySelectorAll('.blog-card h3 a')].map(a => {
+      try { return normalizeSlug(new URL(a.getAttribute('href') || '', window.location.href).pathname.split('/').pop() || ''); }
+      catch (_) { return ''; }
+    }).filter(Boolean));
+  }
+
   async function loadPublicBlogs() {
-    // Static article cards are rendered in blog.html for SEO.
-    // Only hydrate from Firestore when there is no static content (or admin preview needs refresh).
+    // Static article cards are rendered in blog.html for SEO and instant first paint.
+    // Hydrate from Firestore so newly published articles appear in the preview
+    // immediately, even before the static files are regenerated.
     if (!blogListEl) return;
-    const hasStaticCards = blogListEl.querySelector('.blog-card');
-    if (hasStaticCards) {
-      // Keep static HTML for crawlers/users; no-op.
-      if (paginationEl) paginationEl.style.display = 'none';
-      return;
-    }
-    blogListEl.innerHTML = '<div class="blog-empty"><p>Loading articles…</p></div>';
+    const rendered = staticSlugs();
     try {
-      allBlogs = await getBlogs(true);
-      totalPages = Math.max(1, Math.ceil(allBlogs.length / POSTS_PER_PAGE));
+      const blogs = await getBlogs(true);
+      const liveSlugs = new Set(blogs.map(b => normalizeSlug(b.slug || '')).filter(Boolean));
+      const inSync = liveSlugs.size === rendered.size && [...liveSlugs].every(s => rendered.has(s));
+      if (inSync) {
+        if (paginationEl) paginationEl.style.display = 'none';
+        return;
+      }
+      if (!blogs.length) return;
+      allBlogs = blogs;
+      totalPages = 1;
       currentPage = 1;
+      window.currentPage = 1;
       renderBlogPage(false);
     } catch (e) {
-      console.error(e);
-      blogListEl.innerHTML = '<div class="blog-empty"><p>Articles could not be loaded at this time. Please try again later.</p></div>';
+      console.error('Error hydrating blog preview:', e);
+      // Keep static cards visible as a fallback when Firestore is unavailable.
+      if (!blogListEl.querySelector('.blog-card')) {
+        blogListEl.innerHTML = '<div class="blog-empty"><p>Articles could not be loaded at this time. Please try again later.</p></div>';
+      }
     }
   }
 
-
+  function showBlogDetail(blog) {
+    if (!blogDetailEl || !blogListEl) return;
+    const title = blog.title || 'Untitled';
+    const dateStr = formatDate(blog.createdAt instanceof Date ? blog.createdAt : new Date());
+    const image = sanitizeUrl(blog.image);
+    const content = sanitizeRichHtml(blog.content || '');
+    blogDetailEl.innerHTML = `
+      <article class="blog-article">
+        <div class="blog-article-header">
+          <div class="blog-article-meta"><span class="cat">${escapeHtml(blog.category || 'Journal')}</span><span>${escapeHtml(dateStr)}</span></div>
+        </div>
+        ${image ? `<img class="blog-article-image" src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="eager" decoding="async">` : ''}
+        <div class="blog-article-content">${content}</div>
+        <div class="blog-back" style="margin-top:2rem;display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-dark" onclick="closeBlogDetail()">Back to all articles</button>
+          <a class="btn btn-gold" href="/contact#enquire">Enquire About Lessons</a>
+        </div>
+      </article>`;
+    blogListEl.style.display = 'none';
+    blogDetailEl.style.display = '';
+    document.title = `${title} | Harmony Piano`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const desc = (blog.metaDescription || stripHtml(blog.content || '').slice(0, 160)).replace(/\s+/g, ' ').trim();
+    if (metaDesc && desc) metaDesc.setAttribute('content', desc);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', `https://harmonypiano.cc/blog/${encodeURIComponent(normalizeSlug(blog.slug || ''))}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   async function viewBlogDetail(slug) {
-    // Legacy query-param route: redirect to canonical static article URL.
     const clean = normalizeSlug(slug);
-    if (clean) {
-      window.location.replace(`blog/${encodeURIComponent(clean)}`);
-      return;
-    }
-    showListView();
+    if (!clean) { showListView(); return; }
+    const url = `/blog/${encodeURIComponent(clean)}`;
+    // Prefer the canonical static article URL when it exists.
+    try {
+      const res = await fetch(url, { method: 'HEAD' });
+      if (res.ok) { window.location.replace(url); return; }
+    } catch (_) { /* fall through to live article */ }
+    const blog = await getBlogBySlug(clean);
+    if (blog) showBlogDetail(blog);
+    else window.location.replace(url);
   }
 
   function showListView() {

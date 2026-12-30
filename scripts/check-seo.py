@@ -37,6 +37,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # blog?post=slug
         if path in ('/blog','/blog.html') and 'post' in qs:
             return self.redirect('/blog/' + qs['post'][0])
+        # legacy /pages/* redirects (match .htaccess 301 map)
+        legacy_pages = {
+            '/pages/abrsm-piano-lessons': '/abrsm-piano-preparation',
+            '/pages/iwms-music-lessons': '/iwms-piano-preparation',
+            '/pages/trinity-piano-lessons': '/trinity-piano-preparation',
+            '/pages/australian-guild-lessons': '/australian-guild-piano-preparation',
+            '/pages/music-theory-lessons': '/music-theory',
+            '/pages/beginner-piano-lessons': '/beginner-piano-lessons',
+            '/pages/sri-lankan-ol-al-western-music': '/sri-lankan-ol-al-western-music',
+            '/blog/index': '/blog',
+            '/blog/': '/blog',
+        }
+        if path in legacy_pages:
+            return self.redirect(legacy_pages[path])
+        if path.rstrip('/') in legacy_pages:
+            return self.redirect(legacy_pages[path.rstrip('/')])
         # legacy .html redirect
         if path.endswith('.html') and path not in ('/google5a43829b77b3945b.html',):
             clean = path[:-5]
@@ -110,8 +126,34 @@ def check_page(path, body, errors):
         errors.append(f'{path}: empty H1')
     if not title.strip() or not desc.strip():
         errors.append(f'{path}: empty title or desc')
+    # Social cards and image metadata
+    for tag in ['twitter:card','twitter:title','twitter:description','twitter:image',
+                'og:image','og:image:alt']:
+        if len(re.findall(r'<meta\s+(?:name|property)="'+tag+r'"\s+content="[^"]+"\s*/?>', body, re.I)) != 1:
+            errors.append(f'{path}: missing/duplicate {tag}')
+    og_img = re.search(r'<meta property="og:image" content="([^"]+)"\s*/?>', body)
+    if og_img and (og_img.group(1).startswith(SITE + '/assets/') or
+                   ('images.unsplash.com' in og_img.group(1) and 'w=' in og_img.group(1) and 'h=' in og_img.group(1))):
+        for tag in ['og:image:width','og:image:height']:
+            if len(re.findall(r'<meta\s+property="'+tag+r'"\s+content="[^"]+"\s*/?>', body, re.I)) != 1:
+                errors.append(f'{path}: missing/duplicate {tag}')
+    if re.search(r'<meta property="og:title" content="(.*?)"\s*/?>', body):
+        if re.search(r'<meta property="og:title" content="(.*?)"\s*/?>', body).group(1) != title.strip():
+            errors.append(f'{path}: og:title != title')
+    # Verified entity consistency
+    for stale in ['harmonypianomusic@gmail.com','facebook.com/harmonypianolesson',
+                  'instagram.com/harmony.piano_/','dacapomusic','"foundingDate": "2016"']:
+        if stale in body:
+            errors.append(f'{path}: stale entity value {stale}')
+    # JSON-LD validity and FAQ text alignment
     for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S|re.I):
-        try: json.loads(ld)
+        try:
+            data = json.loads(ld)
+            for node in data.get('@graph', [data]):
+                if node.get('@type') == 'FAQPage':
+                    for q in node.get('mainEntity', []):
+                        if q.get('name') not in body:
+                            errors.append(f'{path}: FAQ question not visible: {q.get("name")[:50]}')
         except Exception as e: errors.append(f'{path}: invalid JSON-LD {e}')
 
 def main():
@@ -127,6 +169,9 @@ def main():
     root = ET.fromstring(body)
     locs = [e.text for e in root.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     if len(locs) != len(set(locs)): errors.append('sitemap duplicate locs')
+    urls_nodes = list(root.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}url'))
+    if any(u.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod') is None for u in urls_nodes):
+        errors.append('sitemap missing lastmod on one or more URLs')
     results.append(f'sitemap: {len(locs)} unique URLs')
     for u in locs:
         path = urlparse(u).path
@@ -155,7 +200,22 @@ def main():
     st, hdr, _ = get('/blog.html?post=what-piano-lessons-actually-do-to-your-child-s-brain')
     if st != 301 or hdr.get('Location') != '/blog/what-piano-lessons-actually-do-to-your-child-s-brain':
         errors.append(f'legacy blog query: {st} -> {hdr.get("Location")}')
-    results.append(f'legacy redirects checked: {len(legacy)+1}')
+    legacy_pages = {
+        '/pages/abrsm-piano-lessons': '/abrsm-piano-preparation',
+        '/pages/iwms-music-lessons': '/iwms-piano-preparation',
+        '/pages/trinity-piano-lessons': '/trinity-piano-preparation',
+        '/pages/australian-guild-lessons': '/australian-guild-piano-preparation',
+        '/pages/music-theory-lessons': '/music-theory',
+        '/pages/beginner-piano-lessons': '/beginner-piano-lessons',
+        '/pages/sri-lankan-ol-al-western-music': '/sri-lankan-ol-al-western-music',
+        '/blog/index': '/blog',
+        '/blog/': '/blog',
+    }
+    for old, target in legacy_pages.items():
+        st, hdr, _ = get(old)
+        if st != 301 or hdr.get('Location') != target:
+            errors.append(f'legacy {old}: {st} -> {hdr.get("Location")} (expected {target})')
+    results.append(f'legacy redirects checked: {len(legacy)+1+len(legacy_pages)}')
 
     # 3. Articles
     posts = [p for p in (ROOT/'blog').glob('*.html') if p.name != 'index.html']
@@ -187,6 +247,9 @@ def main():
         errors.append('robots sitemap declaration missing')
     if 'Disallow: /admin/' not in b:
         errors.append('robots admin disallow missing')
+    for bot in ['GPTBot','ClaudeBot','PerplexityBot','Google-Extended']:
+        if f'User-agent: {bot}' not in b:
+            errors.append(f'robots.txt missing AI crawler rule: {bot}')
     results.append('robots.txt checked')
 
     # 5b. llms.txt URLs

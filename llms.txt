@@ -1,22 +1,38 @@
 # Harmony Piano
 > Piano and Western music tuition online worldwide and in Kegalle, Sri Lanka.
 
-Harmony Piano is taught by Pubudu Prasangi Jayalath, a Western music
-educator with over 10 years of teaching experience. Lessons are available
-in English and Sinhala, online and in person in Kegalle, Sri Lanka.
+Harmony Piano is a music academy founded in 2013 and led by piano teacher Pubudu
+Prasangi Jayalath, a registered teacher with ABRSM, Trinity, IWMS and Australian
+Guild. Lessons are available in English and Sinhala, online worldwide and in
+person in Kegalle, Sri Lanka. Harmony Piano provides independent tuition and examination
+preparation.
 
-## Lessons
+## Lesson pathways
 - [Homepage](https://harmonypiano.cc/)
 - [Lessons](https://harmonypiano.cc/lessons)
-- [Beginner piano](https://harmonypiano.cc/piano-lessons-for-children)
-- [Online piano](https://harmonypiano.cc/online-piano-lessons)
+- [Beginner piano](https://harmonypiano.cc/beginner-piano-lessons)
+- [Piano lessons for children](https://harmonypiano.cc/piano-lessons-for-children)
+- [Online piano lessons](https://harmonypiano.cc/online-piano-lessons)
+- [Piano classes in Kegalle](https://harmonypiano.cc/piano-classes-kegalle)
+- [Sri Lankan O/L & A/L Western Music](https://harmonypiano.cc/sri-lankan-ol-al-western-music)
 - [Music theory](https://harmonypiano.cc/music-theory)
-- [ABRSM piano](https://harmonypiano.cc/abrsm-piano-preparation)
-- [Trinity piano](https://harmonypiano.cc/trinity-piano-preparation)
-- [IWMS music](https://harmonypiano.cc/iwms-piano-preparation)
-- [Australian Guild](https://harmonypiano.cc/australian-guild-piano-preparation)
-- [Exam preparation](https://harmonypiano.cc/exam-preparation)
-- [About](https://harmonypiano.cc/about)
-- [Contact](https://harmonypiano.cc/contact)
+- [Exam preparation hub](https://harmonypiano.cc/exam-preparation)
+- [Exam lesson rates (effective 2027 onward)](https://harmonypiano.cc/lesson-rates)
+- [ABRSM piano preparation](https://harmonypiano.cc/abrsm-piano-preparation)
+- [Trinity piano preparation](https://harmonypiano.cc/trinity-piano-preparation)
+- [IWMS piano preparation](https://harmonypiano.cc/iwms-piano-preparation)
+- [Australian Guild piano preparation](https://harmonypiano.cc/australian-guild-piano-preparation)
+
+## Information
+- [About the teacher](https://harmonypiano.cc/about)
 - [FAQ](https://harmonypiano.cc/faq)
 - [Blog](https://harmonypiano.cc/blog)
+- [Contact](https://harmonypiano.cc/contact)
+- [Privacy Policy](https://harmonypiano.cc/privacy)
+- [Terms & Conditions](https://harmonypiano.cc/terms)
+- [Cookie Policy](https://harmonypiano.cc/cookies)
+
+## Contact
+Email: jayaprasa3@gmail.com
+Phone / WhatsApp: +94 72 419 6832, +94 76 849 3449
+In-person classes: Kegalle, Sri Lanka (https://maps.app.goo.gl/kJZZPW731XNAGmxo8)
