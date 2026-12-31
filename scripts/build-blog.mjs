@@ -136,6 +136,12 @@ function articleHtml(post) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGVKJ96F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)} | Harmony Piano</title>
@@ -263,6 +269,12 @@ function blogIndexHtml(posts) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGVKJ96F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Piano Tips, Theory &amp; Exam Guides | Harmony Piano</title>
@@ -461,16 +473,61 @@ async function main() {
     '/terms',
     '/cookies',
   ];
-  const today = new Date().toISOString().slice(0,10);
-  const urls = [];
+  // Cloudflare Browser Run sitemap best practices:
+  // full <loc>, ISO 8601 <lastmod>, and <priority> (0.0-1.0) in descending order.
+  const priorities = {
+    '/': '1.0',
+    '/exam-preparation': '0.9',
+    '/lessons': '0.9',
+    '/lesson-rates': '0.9',
+    '/piano-classes-kegalle': '0.9',
+    '/contact': '0.9',
+    '/about': '0.8',
+    '/beginner-piano-lessons': '0.8',
+    '/piano-lessons-for-children': '0.8',
+    '/online-piano-lessons': '0.8',
+    '/sri-lankan-ol-al-western-music': '0.8',
+    '/abrsm-piano-preparation': '0.8',
+    '/trinity-piano-preparation': '0.8',
+    '/iwms-piano-preparation': '0.8',
+    '/australian-guild-piano-preparation': '0.8',
+    '/blog': '0.8',
+    '/music-theory': '0.7',
+    '/faq': '0.7',
+    '/privacy': '0.3',
+    '/terms': '0.3',
+    '/cookies': '0.3',
+  };
+  const isoIso = (value) => {
+    let day = /^\d{4}-\d{2}-\d{2}/.test(value || '') ? value.slice(0, 10) : '';
+    if (!day) {
+      const d = new Date(value || Date.now());
+      day = Number.isNaN(d.getTime()) ? today : d.toISOString().slice(0, 10);
+    }
+    return `${day}T00:00:00+00:00`;
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = [];
+  let order = 0;
   for (const route of staticRoutes) {
-    urls.push(`  <url>\n    <loc>${SITE}${route === '/' ? '/' : route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
+    entries.push({
+      loc: `${SITE}${route === '/' ? '/' : route}`,
+      lastmod: isoIso(today),
+      priority: priorities[route] || '0.7',
+      order: order++,
+    });
   }
   for (const post of posts) {
-    const last = (post.updatedAt || post.createdAt || '').slice(0,10);
-    const lm = /^\d{4}-\d{2}-\d{2}$/.test(last) ? `\n    <lastmod>${last}</lastmod>` : '';
-    urls.push(`  <url>\n    <loc>${SITE}/blog/${post.slug}</loc>${lm}\n  </url>`);
+    entries.push({
+      loc: `${SITE}/blog/${post.slug}`,
+      lastmod: isoIso(post.updatedAt || post.createdAt || today),
+      priority: '0.6',
+      order: order++,
+    });
   }
+  entries.sort((a, b) => Number(b.priority) - Number(a.priority) || a.order - b.order);
+  const urls = entries.map(e =>
+    `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <priority>${e.priority}</priority>\n  </url>`);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
   await fs.writeFile(path.join(ROOT,'sitemap.xml'), xml, 'utf8');
   console.log('wrote sitemap.xml with', staticRoutes.length + posts.length, 'urls');

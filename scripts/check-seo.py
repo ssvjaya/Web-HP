@@ -111,6 +111,10 @@ def check_page(path, body, errors):
             errors.append(f'{path}: {name} count={len(m)}')
         return m[0] if m else ''
     title = one(r'<title>(.*?)</title>', 'title')
+    gtm = r'<script\s+async\s+src="https://www\.googletagmanager\.com/gtm\.js\?id=GTM-WGVKJ96F"\s*></script>'
+    one(gtm, 'GTM tag')
+    if not re.search(r'<head>\s*' + gtm, body, re.I|re.S):
+        errors.append(f'{path}: GTM tag not immediately after <head>')
     desc = one(r'<meta\s+name="description"\s+content="(.*?)"\s*/?>', 'description')
     canon = one(r'<link\s+rel="canonical"\s+href="(.*?)"\s*/?>', 'canonical')
     h1 = one(r'<h1\b[^>]*>(.*?)</h1>', 'h1')
@@ -170,8 +174,25 @@ def main():
     locs = [e.text for e in root.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     if len(locs) != len(set(locs)): errors.append('sitemap duplicate locs')
     urls_nodes = list(root.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}url'))
-    if any(u.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod') is None for u in urls_nodes):
-        errors.append('sitemap missing lastmod on one or more URLs')
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    priorities = []
+    iso_re = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$')
+    for u in urls_nodes:
+        lm = u.find(ns + 'lastmod')
+        pr = u.find(ns + 'priority')
+        if lm is None or not lm.text or not iso_re.match(lm.text.strip()):
+            errors.append(f'sitemap lastmod missing or not ISO 8601: {u.findtext(ns + "loc")}')
+        if pr is None or not pr.text:
+            errors.append(f'sitemap missing priority: {u.findtext(ns + "loc")}')
+        else:
+            try:
+                val = float(pr.text.strip())
+                if not 0.0 <= val <= 1.0: errors.append(f'sitemap priority out of range: {pr.text}')
+                priorities.append(val)
+            except ValueError:
+                errors.append(f'sitemap invalid priority: {pr.text}')
+    if priorities != sorted(priorities, reverse=True):
+        errors.append('sitemap priorities not in descending order')
     results.append(f'sitemap: {len(locs)} unique URLs')
     for u in locs:
         path = urlparse(u).path

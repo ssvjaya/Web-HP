@@ -2,134 +2,167 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harmonypiano.cc/</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/about</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/lessons</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/piano-lessons-for-children</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/beginner-piano-lessons</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/online-piano-lessons</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/piano-classes-kegalle</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/sri-lankan-ol-al-western-music</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/exam-preparation</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/lesson-rates</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/abrsm-piano-preparation</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/trinity-piano-preparation</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/iwms-piano-preparation</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/australian-guild-piano-preparation</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/music-theory</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/faq</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://harmonypiano.cc/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/contact</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://harmonypiano.cc/privacy</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://harmonypiano.cc/about</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://harmonypiano.cc/terms</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://harmonypiano.cc/piano-lessons-for-children</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://harmonypiano.cc/cookies</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://harmonypiano.cc/beginner-piano-lessons</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/online-piano-lessons</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/sri-lankan-ol-al-western-music</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/abrsm-piano-preparation</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/trinity-piano-preparation</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/iwms-piano-preparation</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/australian-guild-piano-preparation</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/blog</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/music-theory</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/faq</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/getting-started-with-noteflight-a-basic-tutorial</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/what-piano-lessons-actually-do-to-your-child-s-brain</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-06-28T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/why-classical-piano-is-the-most-viral-genre-on-the-internet-right-now</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-06-25T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/science-has-confirmed-it-how-you-touch-the-keys-really-does-change-the-sound</loc>
-    <lastmod>2026-06-24</lastmod>
+    <lastmod>2026-06-24T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/the-new-abrsm-piano-syllabus-is-here-everything-you-need-to-know</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-06-28T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/choosing-the-right-piano-for-beginners-acoustic-vs-digital</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-06-21T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/how-to-prepare-for-your-first-abrsm-exam</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-06-21T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/why-learning-music-makes-you-smarter-happier-and-more-confident</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-06-21T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/the-importance-of-sight-reading-for-music-students</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-06-21T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/how-to-prepare-for-your-abrsm-online-exam</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-06-19T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/why-learning-music-theory-is-essential-for-every-musician</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-06-21T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmonypiano.cc/blog/a-parent-s-guide-how-to-support-your-child-s-musical-journey</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-06-19T00:00:00+00:00</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/privacy</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/terms</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://harmonypiano.cc/cookies</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

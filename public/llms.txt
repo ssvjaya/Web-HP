@@ -1,0 +1,38 @@
+# Harmony Piano
+
+> Harmony Piano is a Western Music education platform led by Pubudu Prasangi Jayalath, offering personalised piano, keyboard, recorder and music theory tuition online worldwide and in person in Kegalle, Sri Lanka.
+
+## Markdown pages
+
+- [Overview](index.md): Core subjects, teaching modes, exam pathways, who it is for, and quick links to Harmony Piano.
+- [About the teacher](about.md): Biography, verified credentials, experience and teaching philosophy of Pubudu Prasangi Jayalath.
+- [Lessons and examination pathways](lessons.md): Lesson options, beginner-to-advanced progression, ABRSM/Trinity/IWMS/AGMS preparation and published exam lesson rates effective 2027 onward.
+- [Contact and enquiries](contact.md): Enquiry form, email, phone, WhatsApp, Kegalle location and trial-lesson enquiry guidance.
+
+## Canonical HTML site
+
+- [Homepage](https://harmonypiano.cc/)
+- [About](https://harmonypiano.cc/about)
+- [Lessons](https://harmonypiano.cc/lessons)
+- [Exam preparation](https://harmonypiano.cc/exam-preparation)
+- [Exam lesson rates](https://harmonypiano.cc/lesson-rates)
+- [Beginner piano](https://harmonypiano.cc/beginner-piano-lessons)
+- [Piano lessons for children](https://harmonypiano.cc/piano-lessons-for-children)
+- [Online piano lessons](https://harmonypiano.cc/online-piano-lessons)
+- [Piano classes in Kegalle](https://harmonypiano.cc/piano-classes-kegalle)
+- [Sri Lankan O/L & A/L Western Music](https://harmonypiano.cc/sri-lankan-ol-al-western-music)
+- [Music theory](https://harmonypiano.cc/music-theory)
+- [ABRSM preparation](https://harmonypiano.cc/abrsm-piano-preparation)
+- [Trinity preparation](https://harmonypiano.cc/trinity-piano-preparation)
+- [IWMS preparation](https://harmonypiano.cc/iwms-piano-preparation)
+- [Australian Guild preparation](https://harmonypiano.cc/australian-guild-piano-preparation)
+- [FAQ](https://harmonypiano.cc/faq)
+- [Blog](https://harmonypiano.cc/blog)
+- [Contact](https://harmonypiano.cc/contact)
+
+## Contact
+
+Email: jayaprasa3@gmail.com
+Phone / WhatsApp: +94 72 419 6832
+Phone: +94 76 849 3449
+In-person classes: Kegalle, Sri Lanka (https://maps.app.goo.gl/kJZZPW731XNAGmxo8)
